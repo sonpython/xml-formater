@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:m="https://example.com/orders">
+  <soap:Header>
+    <m:Transaction soap:mustUnderstand="1">1234</m:Transaction>
+  </soap:Header>
+  <soap:Body>
+    <m:GetOrderStatus>
+      <m:OrderId>ORD-2026-0042</m:OrderId>
+      <m:IncludeHistory>true</m:IncludeHistory>
+    </m:GetOrderStatus>
+  </soap:Body>
+</soap:Envelope>

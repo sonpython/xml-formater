@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Example Tech Blog</title>
+    <link>https://example.com/blog</link>
+    <description>Latest posts from the example blog</description>
+    <atom:link href="https://example.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>First post with &amp; ampersand</title>
+      <link>https://example.com/blog/first</link>
+      <pubDate>Mon, 03 Aug 2026 09:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://example.com/blog/first</guid>
+      <description>Short summary of the first post.</description>
+    </item>
+    <item>
+      <title>Second post</title>
+      <link>https://example.com/blog/second</link>
+      <pubDate>Tue, 04 Aug 2026 09:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://example.com/blog/second</guid>
+      <description>Short summary of the second post.</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,186 @@
+/* XML Formatter viewer. Everything namespaced under .xmlf- so nothing leaks
+   into or out of the host page. Color tokens defined light-first, overridden
+   for dark mode via prefers-color-scheme. */
+
+.xmlf-body {
+  --xmlf-bg: #ffffff;
+  --xmlf-fg: #1f2328;
+  --xmlf-muted: #656d76;
+  --xmlf-border: #d1d9e0;
+  --xmlf-toolbar-bg: #f6f8fa;
+  --xmlf-gutter: #8c959f;
+  --xmlf-tag: #116329;
+  --xmlf-ns: #953800;
+  --xmlf-attr-name: #0550ae;
+  --xmlf-attr-value: #0a3069;
+  --xmlf-text: #1f2328;
+  --xmlf-comment: #6e7781;
+  --xmlf-cdata: #82071e;
+  --xmlf-pi: #8250df;
+  --xmlf-punct: #656d76;
+  --xmlf-match-bg: #fff8c5;
+  --xmlf-match-current-bg: #ffd33d;
+  --xmlf-notice-bg: #fff8c5;
+
+  margin: 0;
+  background: var(--xmlf-bg);
+  color: var(--xmlf-fg);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+@media (prefers-color-scheme: dark) {
+  .xmlf-body {
+    --xmlf-bg: #0d1117;
+    --xmlf-fg: #e6edf3;
+    --xmlf-muted: #8d96a0;
+    --xmlf-border: #30363d;
+    --xmlf-toolbar-bg: #161b22;
+    --xmlf-gutter: #6e7681;
+    --xmlf-tag: #7ee787;
+    --xmlf-ns: #ffa657;
+    --xmlf-attr-name: #79c0ff;
+    --xmlf-attr-value: #a5d6ff;
+    --xmlf-text: #e6edf3;
+    --xmlf-comment: #8b949e;
+    --xmlf-cdata: #ffa198;
+    --xmlf-pi: #d2a8ff;
+    --xmlf-punct: #8d96a0;
+    --xmlf-match-bg: #4d3800;
+    --xmlf-match-current-bg: #9e6a03;
+    --xmlf-notice-bg: #3a2d00;
+  }
+}
+
+/* Toolbar */
+.xmlf-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 6px 10px;
+  background: var(--xmlf-toolbar-bg);
+  border-bottom: 1px solid var(--xmlf-border);
+}
+.xmlf-title { font-weight: 700; margin-right: 6px; }
+.xmlf-search-input {
+  flex: 1 1 180px;
+  max-width: 340px;
+  padding: 3px 8px;
+  font: inherit;
+  color: var(--xmlf-fg);
+  background: var(--xmlf-bg);
+  border: 1px solid var(--xmlf-border);
+  border-radius: 6px;
+}
+.xmlf-search-count { color: var(--xmlf-muted); min-width: 3.5em; }
+.xmlf-btn {
+  padding: 3px 9px;
+  font: inherit;
+  color: var(--xmlf-fg);
+  background: var(--xmlf-bg);
+  border: 1px solid var(--xmlf-border);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.xmlf-btn:hover { background: var(--xmlf-toolbar-bg); }
+.xmlf-stats { margin-left: auto; color: var(--xmlf-muted); }
+
+.xmlf-notice {
+  padding: 5px 10px;
+  background: var(--xmlf-notice-bg);
+  border-bottom: 1px solid var(--xmlf-border);
+  color: var(--xmlf-fg);
+}
+
+/* Tree with a line-number gutter. Numbers come from a CSS counter, so they
+   follow the visible rows (collapsed content is skipped automatically). */
+.xmlf-tree {
+  position: relative;
+  padding: 6px 12px 24px 62px;
+  counter-reset: xmlf-line;
+  overflow-x: auto;
+}
+.xmlf-line {
+  white-space: pre-wrap;
+  word-break: break-word;
+  counter-increment: xmlf-line;
+}
+.xmlf-line::before {
+  content: counter(xmlf-line);
+  position: absolute;
+  left: 0;
+  width: 44px;
+  text-align: right;
+  color: var(--xmlf-gutter);
+  user-select: none;
+}
+.xmlf-children { padding-left: 18px; }
+
+/* Collapse/expand */
+.xmlf-caret {
+  display: inline-block;
+  width: 14px;
+  cursor: pointer;
+  user-select: none;
+  color: var(--xmlf-muted);
+}
+.xmlf-caret::before { content: "▾"; }
+.xmlf-collapsed > .xmlf-line > .xmlf-caret::before { content: "▸"; }
+.xmlf-collapsed > .xmlf-children,
+.xmlf-collapsed > .xmlf-close-line { display: none; }
+.xmlf-collapsed-hint { display: none; }
+.xmlf-collapsed > .xmlf-line > .xmlf-collapsed-hint { display: inline; }
+.xmlf-count {
+  color: var(--xmlf-muted);
+  background: var(--xmlf-toolbar-bg);
+  border: 1px solid var(--xmlf-border);
+  border-radius: 8px;
+  padding: 0 5px;
+  font-size: 11px;
+}
+
+/* Syntax colors */
+.xmlf-tag { color: var(--xmlf-tag); }
+.xmlf-ns { color: var(--xmlf-ns); }
+.xmlf-attr-name { color: var(--xmlf-attr-name); }
+.xmlf-attr-value { color: var(--xmlf-attr-value); }
+.xmlf-text { color: var(--xmlf-text); }
+.xmlf-comment { color: var(--xmlf-comment); font-style: italic; }
+.xmlf-cdata { color: var(--xmlf-cdata); }
+.xmlf-cdata-mark { color: var(--xmlf-muted); }
+.xmlf-pi { color: var(--xmlf-pi); }
+.xmlf-punct { color: var(--xmlf-punct); }
+
+/* Search highlighting */
+.xmlf-match { background: var(--xmlf-match-bg); }
+.xmlf-match-current { background: var(--xmlf-match-current-bg); outline: 1px solid var(--xmlf-border); }
+
+/* Raw source sub-view */
+.xmlf-raw {
+  margin: 0;
+  padding: 12px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font: inherit;
+}
+
+/* Toast shown on the original page (errors) and viewer (warnings) */
+.xmlf-toast {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483647;
+  max-width: 420px;
+  padding: 10px 14px;
+  background: #24292f;
+  color: #ffffff;
+  border-radius: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}

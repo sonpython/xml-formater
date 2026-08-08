@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-something instruction="value"?>
+<document>
+  <!-- top level comment with <tags> inside -->
+  <script-block><![CDATA[
+    if (a < b && b > c) { alert("cdata content <not> parsed"); }
+  ]]></script-block>
+  <empty-element/>
+  <mixed>leading text<child attr="x"/>trailing text</mixed>
+  <!-- another comment -->
+  <special-chars value="quotes &quot; and &lt;angles&gt;">text with &amp; entity</special-chars>
+</document>
