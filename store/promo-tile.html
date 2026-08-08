@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  /* Promo tile artwork for Chrome Web Store. Rendered at exact canvas sizes
+     (440x280 small, 1400x560 marquee) and screenshotted. */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; }
+  body {
+    background: linear-gradient(135deg, #0d2818 0%, #1a7f37 100%);
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tile { display: flex; align-items: center; gap: 5vw; padding: 0 6vw; }
+  .glyph {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-weight: 700;
+    font-size: 16vh;
+    line-height: 1;
+    text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+    white-space: nowrap;
+  }
+  .glyph .slash { color: #7ee787; }
+  .text h1 { font-size: 11vh; line-height: 1.1; letter-spacing: -0.02em; }
+  .text p { font-size: 5.5vh; margin-top: 2vh; color: #c9f0d4; }
+  .chip {
+    display: inline-block;
+    margin-top: 3vh;
+    padding: 0.8vh 2.4vh;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 999px;
+    font-size: 3.6vh;
+    color: #e6ffee;
+  }
+</style>
+</head>
+<body>
+  <div class="tile">
+    <div class="glyph">&lt;<span class="slash">/</span>&gt;</div>
+    <div class="text">
+      <h1>XML Formatter</h1>
+      <p>Pretty, searchable XML in one click</p>
+      <span class="chip">No tracking &middot; Runs only on click</span>
+    </div>
+  </div>
+</body>
+</html>
