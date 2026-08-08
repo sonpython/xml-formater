@@ -12,6 +12,17 @@
     return;
   }
 
+  // Chrome marks unparseable XML pages by inserting an inline <parsererror>
+  // element (XHTML namespace) into the document itself. Without this check the
+  // XMLSerializer fallback would happily format the partial pre-error DOM and
+  // silently hide the breakage.
+  const pageError = Array.from(document.getElementsByTagName("parsererror"))
+    .find((e) => e.namespaceURI === XHTML_NS);
+  if (pageError && !document.getElementById("webkit-xml-viewer-source-xml")) {
+    showToast("Not valid XML: " + pageError.textContent.trim().slice(0, 200));
+    return;
+  }
+
   const raw = extractRawXml();
   if (!raw || !raw.trim()) {
     showToast("XML Formatter: no content found on this page");
@@ -78,11 +89,17 @@
     return node;
   }
 
-  // Chrome's built-in XML viewer keeps the original source under a hidden div;
-  // XML served as text/plain renders as a plain text body instead.
+  // Chrome's built-in XML viewer keeps the original source under a hidden div,
+  // but does not build that viewer for every XML page (large single-line
+  // documents, for example). An XML page IS an XML DOM though, so serializing
+  // the document directly recovers the source. text/plain-served XML renders
+  // as a plain text body and uses the last fallback.
   function extractRawXml() {
     const sourceDiv = document.getElementById("webkit-xml-viewer-source-xml");
     if (sourceDiv) return sourceDiv.innerHTML;
+    const isXmlDoc = (document.contentType || "").includes("xml") &&
+      document.documentElement && document.documentElement.namespaceURI !== XHTML_NS;
+    if (isXmlDoc) return new XMLSerializer().serializeToString(document);
     return document.body ? document.body.textContent : "";
   }
 

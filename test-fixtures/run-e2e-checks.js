@@ -128,7 +128,15 @@ async function clickIcon(page) {
     await clickIcon(page);
     check("tree rendered despite xml-stylesheet PI", await has(".xmlf-tree"));
 
-    // 8. Performance: 1MB under 1s; 6MB auto-collapses with notice
+    // 8. XML page without Chrome's viewer source div (seen in the wild on
+    // large single-line sitemaps): XMLSerializer fallback must kick in.
+    console.log("no-source-div fallback (application/xml)");
+    await page.goto(`${BASE}/xml/sitemap.xml`, { waitUntil: "load" });
+    await page.evaluate(() => document.getElementById("webkit-xml-viewer-source-xml")?.remove());
+    await clickIcon(page);
+    check("tree rendered via document serialization", await has(".xmlf-tree"));
+
+    // 9. Performance: 1MB under 1s; 6MB auto-collapses with notice
     console.log("performance");
     const gen = (mb, name) => new Promise((res, rej) => {
       const p = spawn("python3", [path.join(__dirname, "generate-large-xml.py"), String(mb), path.join(__dirname, name)]);
