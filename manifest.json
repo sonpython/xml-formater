@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "XML Formatter",
   "version": "1.0.0",
-  "description": "Format XML documents on click: syntax highlighting, collapsible tree, line numbers, and search. Nothing runs until you click the icon.",
+  "description": "Format XML on click: syntax highlight, collapsible tree, line numbers, search. Runs only when you click the icon.",
   "permissions": ["activeTab", "scripting"],
   "background": {
     "service_worker": "background.js"
